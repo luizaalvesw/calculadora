@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Rosa</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#000;
+      font-family: Arial, sans-serif;
+    }
+
+    .calc{
+      background:#111;
+      padding:20px;
+      border-radius:20px;
+      width:300px;
+      box-shadow:0 0 20px rgba(255,105,180,0.3);
+    }
+
+    #visor{
+      width:100%;
+      height:60px;
+      border:none;
+      border-radius:12px;
+      margin-bottom:15px;
+      font-size:28px;
+      text-align:right;
+      padding:10px;
+      box-sizing:border-box;
+      background:#000;
+      color:#ff69b4;
+    }
+
+    .teclas{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    }
+
+    button{
+      height:60px;
+      border:none;
+      border-radius:12px;
+      font-size:20px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .numero{
+      background:#222;
+      color:white;
+    }
+
+    .operador{
+      background:#ff69b4;
+      color:black;
+      font-weight:bold;
+    }
+
+    .limpar{
+      background:#ff1493;
+      color:white;
+      grid-column:span 2;
+    }
+
+    .igual{
+      background:#ff69b4;
+      color:black;
+      grid-column:span 2;
+      font-weight:bold;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calc">
+    <input type="text" id="visor" readonly>
+
+    <div class="teclas">
+      <button class="limpar" onclick="limpar()">C</button>
+      <button class="operador" onclick="adicionar('/')">÷</button>
+      <button class="operador" onclick="adicionar('*')">×</button>
+
+      <button class="numero" onclick="adicionar('7')">7</button>
+      <button class="numero" onclick="adicionar('8')">8</button>
+      <button class="numero" onclick="adicionar('9')">9</button>
+      <button class="operador" onclick="adicionar('-')">−</button>
+
+      <button class="numero" onclick="adicionar('4')">4</button>
+      <button class="numero" onclick="adicionar('5')">5</button>
+      <button class="numero" onclick="adicionar('6')">6</button>
+      <button class="operador" onclick="adicionar('+')">+</button>
+
+      <button class="numero" onclick="adicionar('1')">1</button>
+      <button class="numero" onclick="adicionar('2')">2</button>
+      <button class="numero" onclick="adicionar('3')">3</button>
+      <button class="numero" onclick="adicionar('.')">.</button>
+
+      <button class="numero" onclick="adicionar('0')">0</button>
+      <button class="igual" onclick="resultado()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const visor = document.getElementById("visor");
+
+    function adicionar(valor){
+      visor.value += valor;
+    }
+
+    function limpar(){
+      visor.value = "";
+    }
+
+    function resultado(){
+      try{
+        visor.value = eval(visor.value);
+      }catch{
+        visor.value = "Erro";
+      }
+    }
+  </script>
+
+</body>
+</html>
